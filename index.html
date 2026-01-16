@@ -1,0 +1,161 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Arena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2>Tic Tac Arena</h2>
+</header>
+
+<main class="board-wrapper">
+
+  <section class="board" id="board">
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+  </section>
+
+  <aside class="panel">
+    <h1>Game Status</h1>
+    <p id="statusText">Player X's turn</p>
+
+    <div class="scoreboard">
+      <div>X Wins: <span id="xScore">0</span></div>
+      <div>O Wins: <span id="oScore">0</span></div>
+      <div>Draws: <span id="drawScore">0</span></div>
+    </div>
+
+    <button id="restartBtn">Restart Game</button>
+  </aside>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tic Tac Toe</title>
+
+<style>
+body {
+  background:#0f172a;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+.board {
+  display:grid;
+  grid-template-columns:repeat(3,100px);
+  gap:10px;
+  justify-content:center;
+  margin-top:30px;
+}
+.cell {
+  width:100px;
+  height:100px;
+  background:#020617;
+  font-size:3rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.score {
+  margin-top:20px;
+}
+button {
+  margin-top:15px;
+  padding:10px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Tic Tac Arena</h1>
+<p id="status">Player X turn</p>
+
+<div class="board">
+  <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+  <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+  <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+</div>
+
+<div class="score">
+  X: <span id="x">0</span> |
+  O: <span id="o">0</span> |
+  Draws: <span id="d">0</span>
+</div>
+
+<button id="reset">Restart</button>
+
+<script>
+let cells = document.querySelectorAll(".cell");
+let status = document.getElementById("status");
+
+let scores = { X:0, O:0, D:0 };
+let board = Array(9).fill("");
+let turn = "X";
+let active = true;
+
+const wins = [
+ [0,1,2],[3,4,5],[6,7,8],
+ [0,3,6],[1,4,7],[2,5,8],
+ [0,4,8],[2,4,6]
+];
+
+function checkWin(){
+  return wins.some(p=>{
+    return board[p[0]] &&
+           board[p[0]]===board[p[1]] &&
+           board[p[0]]===board[p[2]];
+  });
+}
+
+cells.forEach((cell,i)=>{
+  cell.onclick=()=>{
+    if(!active || board[i]) return;
+    board[i]=turn;
+    cell.textContent=turn;
+
+    if(checkWin()){
+      status.textContent=`${turn} wins`;
+      scores[turn]++;
+      active=false;
+    }
+    else if(!board.includes("")){
+      status.textContent="Draw";
+      scores.D++;
+      active=false;
+    }
+    else{
+      turn = turn==="X"?"O":"X";
+      status.textContent=`Player ${turn} turn`;
+    }
+
+    x.textContent=scores.X;
+    o.textContent=scores.O;
+    d.textContent=scores.D;
+  };
+});
+
+reset.onclick=()=>{
+  board.fill("");
+  cells.forEach(c=>c.textContent="");
+  turn="X";
+  active=true;
+  status.textContent="Player X turn";
+};
+</script>
+
+</body>
+</html>
